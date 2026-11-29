@@ -1,0 +1,45 @@
+name: Request from another project
+description: Another of smor's repositories needs something from this one.
+labels: [request]
+body:
+  - type: input
+    id: from
+    attributes:
+      label: From
+      description: The requesting repository.
+      placeholder: smor/507
+    validations:
+      required: true
+  - type: input
+    id: blocks
+    attributes:
+      label: Blocks
+      description: The issue, milestone or waiting entry in the requester that waits on this.
+      placeholder: "smor/verb-nurbs-ts#91, sentinels/waiting.json: flywheel-one-cut"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: What is needed, in one paragraph. Name the API, node, input or export.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: The requester's probe, which passes against this repository's build once it is done. A closed issue alone is only a heads-up.
+      placeholder: "pnpm 507 sentinels   # probe sentinels/probes/flywheel-one-cut.mjs reports ready"
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - small (one PR)
+        - milestone (planned in phases)
+    validations:
+      required: true

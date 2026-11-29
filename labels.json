@@ -1,0 +1,12 @@
+[
+  { "name": "bug",             "color": "d73a4a", "description": "Something isn't working" },
+  { "name": "enhancement",     "color": "a2eeef", "description": "New feature or request" },
+  { "name": "documentation",   "color": "0075ca", "description": "Improvements or additions to documentation" },
+  { "name": "question",        "color": "d876e3", "description": "Further information is requested" },
+  { "name": "duplicate",       "color": "cfd3d7", "description": "This issue or pull request already exists" },
+  { "name": "wontfix",         "color": "ffffff", "description": "This will not be worked on" },
+  { "name": "ready-for-agent", "color": "0e8a16", "description": "Fully specified, no open question: an agent may build it now" },
+  { "name": "needs-author",    "color": "fbca04", "description": "An agent asked a question in a comment and waits for the author" },
+  { "name": "blocked",         "color": "b60205", "description": "Waits on another issue or an outside event, named in a comment" },
+  { "name": "request",         "color": "5319e7", "description": "Asked by another of smor's projects; its acceptance probe closes the loop" }
+]

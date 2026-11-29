@@ -1,0 +1,40 @@
+name: Change
+description: A feature, a rule or a refactor, specified well enough to build.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision or context
+      description: "Start with the owner's decision and its date when there is one: **The owner's decision, 2026-11-29:** …"
+  - type: textarea
+    id: today
+    attributes:
+      label: Today
+      description: How it works now, with file paths and line numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: Wanted
+      description: A numbered list. Say what is out of scope for this issue.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: The cases that prove it (just over the limit fails, just under passes, …).
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: A command that exits 0 once it is done.
+      render: shell
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Ready
+      options:
+        - label: No open question. An agent may build it now (add the `ready-for-agent` label).

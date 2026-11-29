@@ -1,0 +1,33 @@
+name: Bug
+description: Something that worked, or should work, doesn't.
+labels: [bug]
+body:
+  - type: textarea
+    id: seen
+    attributes:
+      label: Seen
+      description: What happened, on which case, and when. Paste the command and its output.
+      placeholder: "`pnpm 507 line next` moved ~189 to reviewing while its builder was still working (2026-11-29)."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What goes wrong downstream, or what it blocks.
+  - type: textarea
+    id: wanted
+    attributes:
+      label: Wanted
+      description: The fix, as a numbered list. Leave it open if you don't know yet.
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround
+      description: What was done in the meantime, if anything.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: A command or test that fails today and passes once it is fixed.
+      render: shell
