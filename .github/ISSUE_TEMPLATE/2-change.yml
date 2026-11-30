@@ -32,6 +32,16 @@ body:
       label: Acceptance
       description: A command that exits 0 once it is done.
       render: shell
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: small is one PR on the short path; milestone is planned in phases with GSD.
+      options:
+        - small (one PR)
+        - milestone (planned in phases)
+    validations:
+      required: true
   - type: checkboxes
     id: ready
     attributes:
