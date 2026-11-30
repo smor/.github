@@ -1,7 +1,7 @@
 # How work is done in smor's repositories
 
 These are the shared rules for every agent (Claude, or a local agent) and every person working in
-smor's repositories: 507, verb-nurbs-ts, collective-intelligence (Atelier) and the ones that follow.
+smor's repositories: 507, nurbs-ts, collective-intelligence (Atelier) and the ones that follow.
 They are written once, here. `scripts/adopt.sh` copies the block between the markers into each
 repository's own `AGENTS.md`, under which that repository adds only what is its own (its gate, its
 lanes, its trailers, its docs).
