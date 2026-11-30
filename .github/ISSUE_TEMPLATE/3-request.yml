@@ -15,7 +15,7 @@ body:
     attributes:
       label: Blocks
       description: The issue, milestone or waiting entry in the requester that waits on this.
-      placeholder: "smor/verb-nurbs-ts#91, sentinels/waiting.json: flywheel-one-cut"
+      placeholder: "smor/nurbs-ts#91, sentinels/waiting.json: flywheel-one-cut"
     validations:
       required: true
   - type: textarea

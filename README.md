@@ -1,6 +1,6 @@
 # smor/.github
 
-The shared way of working for smor's repositories (507, verb-nurbs-ts, collective-intelligence and
+The shared way of working for smor's repositories (507, nurbs-ts, collective-intelligence and
 the next ones), written once.
 
 | File | What it does | Applies how |
