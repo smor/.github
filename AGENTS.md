@@ -35,14 +35,20 @@ They come from what worked on 507 between 2026-11-22 and 2026-11-29 (issues and 
   - `blocked`: waits on another issue or an outside event, named in a comment.
   - `request`: asked by another project. The requester's own check closes the loop (below).
 - Don't start work on an issue without `ready-for-agent`, unless the owner asked for it in words.
+- Every issue has a **Size**, under its own heading (the forms ask for it):
+  - `small`: one PR. The short path: a branch, the change, the gate, a PR. No GSD.
+  - `milestone`: planned in phases with GSD, on a `milestone/<name>` branch. It reaches main by PR,
+    like everything else. GSD is for milestones only.
 
 ### One writer per change
 - One job, one branch, one worktree, one writer. Parallel work goes across jobs, never inside one.
 - Never work in the main checkout while other work lands there. An untracked file written in main
   can block a landing.
 - Branches are named for the job (`fix/…`, `claude/…`, or the repository's own scheme).
-- Main only moves by a merged PR or a fast-forward to a tested tree, and a landing is pushed at
-  once: a commit that is only on one machine's main is not landed. The undo is `git revert`.
+- **Nothing reaches main without a pull request**, for agents and for the owner alike: no direct
+  push, no bypass. A line (507's, workbench's) lands through a landing PR that workbench opens and
+  merges once its required checks pass; a GSD milestone lands through its milestone PR. A commit
+  that is only on one machine is not landed. The undo is `git revert`, also by PR.
 
 ### Gates decide, not the model
 - Every repository has one gate command, named in its `AGENTS.md` (and in `workbench.json`,
@@ -53,7 +59,7 @@ They come from what worked on 507 between 2026-11-22 and 2026-11-29 (issues and 
   work or scratch in it.
 - Tests read the real output (the built part, the evaluated surface, the rendered page), never
   constants retyped from the code or a function checked against itself.
-- Never skip, disable or loosen a test or a gate to get green. A waiver is written down with its
+- Never skip, disable or loosen a test, a gate or a hook to get green (`--no-verify` included). A waiver is written down with its
   reason, where the reviewer will judge it.
 
 ### Stop and ask
@@ -72,9 +78,13 @@ Label the issue `needs-author` and park the job.
   reviewer then looks again only at what it flagged.
 - The builder says plainly when its job is done ("built"). A green check alone is not a report:
   the builder may still be working.
+- An agent never merges a PR. The owner merges; the only exception is workbench's landing PRs,
+  which merge by themselves once their required checks pass (code decides, not the model).
 
 ### Commits
-- Subject: what changed, in plain words, with the issue or job it serves. Body: why, what was seen,
+- Subject: what changed, in plain words, with the issue or job it serves: `(#12)`, `Fixes #12`,
+  `smor/<repo>#12`, or a job trailer (`Task:`, `Workbench-Job:`). The `commit-msg` hook refuses a
+  commit that names none. Body: why, what was seen,
   and what the tests cover. Then **one** trailer paragraph, so `git interpret-trailers` reads all
   of them.
 - Trailers every repository understands (the names smor/workbench writes and reads):
@@ -103,6 +113,23 @@ Label the issue `needs-author` and park the job.
 - The request names an **acceptance** probe that the requester runs against the provider's build.
 - A closed issue is only a heads-up. The work counts as ready when the probe passes on the build
   the requester really uses.
+
+### What holds these rules
+Rules that matter are enforced, not only written here. From hardest to softest:
+1. **GitHub**: the ruleset "main moves only by pull request" on every repository, with no bypass
+   (`rulesets/` and `scripts/rulesets.sh` in smor/.github). A repository's required checks sit
+   in the same place.
+2. **Git hooks**, in `.githooks/` (core.hooksPath): `commit-msg` refuses a commit that names no
+   issue or job; `pre-push` refuses a push to main. They bind every agent and person on the
+   machine, Claude or not. The shared ones live in `.githooks/smor/`, synced from smor/.github.
+3. **Claude Code**: `.claude/settings.json` denies bypassing them (`--no-verify`, force push,
+   changing core.hooksPath, merging a PR, editing `.githooks/` or the settings themselves). On
+   the owner's machines, a guard from smor/dotfiles (`~/.claude/hooks/smor-guard`) also stops
+   a session from writing to or committing in another repository's checkout.
+4. **This file**: the why, and everything a check can't see.
+
+An agent never loosens a rule that holds it. When one is in the way, stop, say which and why,
+and label the issue `needs-author`.
 
 ### Writing for the owner
 - The owner reads from a phone, often hours later. Lead with the result or the question. Use plain,
