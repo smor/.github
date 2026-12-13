@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bring one repository in line with smor/.github.
 #
-#   scripts/adopt.sh <path to a local checkout> [--labels-only | --agents-only]
+#   scripts/adopt.sh <path to a local checkout> [--labels-only | --agents-only | --hooks-only | --claude-only]
 #
 # 1. Labels: creates or updates every label in labels.json on the checkout's GitHub repository
 #    (needs `gh` signed in). Other labels are left alone: nothing is deleted.
@@ -9,10 +9,15 @@
 #    between the `smor/.github:shared` markers. A checkout with no AGENTS.md gets templates/AGENTS.md,
 #    and a CLAUDE.md that imports it when it has none. Nothing is committed: review the diff, then
 #    commit it on a branch.
+# 3. Git hooks: copies hooks/ to the checkout's .githooks/smor/ (always overwritten), adds .githooks/commit-msg and
+#    .githooks/pre-push that call them when the checkout has none, and sets core.hooksPath to .githooks here.
+#    A repository's own hook that doesn't call the shared one yet is reported, not rewritten.
+# 4. Claude Code: merges templates/claude-settings.json into the checkout's .claude/settings.json: every deny rule
+#    is added (none removed) and the SessionStart hook that sets core.hooksPath is added once.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
-target="${1:?usage: adopt.sh <checkout> [--labels-only|--agents-only]}"
+target="${1:?usage: adopt.sh <checkout> [--labels-only|--agents-only|--hooks-only|--claude-only]}"
 mode="${2:-all}"
 target="$(cd "$target" && pwd)"
 
@@ -64,9 +69,54 @@ else:
 PY
 }
 
+githooks() {
+  local dir="$target/.githooks"
+  mkdir -p "$dir/smor"
+  cp "$here/hooks/commit-msg" "$here/hooks/pre-push" "$dir/smor/"
+  chmod +x "$dir/smor/"*
+  echo ".githooks/smor: shared hooks copied"
+  for h in commit-msg pre-push; do
+    if [ ! -f "$dir/$h" ]; then
+      cp "$here/templates/githooks/$h" "$dir/$h"; chmod +x "$dir/$h"
+      echo ".githooks/$h: created (calls the shared one)"
+    elif ! grep -q "smor/$h" "$dir/$h"; then
+      echo "note: .githooks/$h is the repository's own and doesn't call smor/$h; add at its top:" >&2
+      sed -n '3,$p' "$here/templates/githooks/$h" | sed 's/^/  /' >&2
+    fi
+  done
+  git -C "$target" config core.hooksPath .githooks
+  echo "core.hooksPath = .githooks (this checkout and its worktrees)"
+  local own
+  own="$(find "$(git -C "$target" rev-parse --git-common-dir)/hooks" -type f ! -name '*.sample' 2>/dev/null || true)"
+  [ -z "$own" ] || { echo "note: these hooks in .git/hooks no longer run (core.hooksPath wins); move what you need into .githooks:" >&2; echo "$own" | sed 's/^/  /' >&2; }
+}
+
+claude() {
+  mkdir -p "$target/.claude"
+  python3 - "$here/templates/claude-settings.json" "$target/.claude/settings.json" <<'PY2'
+import json, os, sys
+src, dst = sys.argv[1:]
+base = json.load(open(src, encoding="utf-8"))
+cur = json.load(open(dst, encoding="utf-8")) if os.path.exists(dst) else {}
+deny = cur.setdefault("permissions", {}).setdefault("deny", [])
+added = [r for r in base["permissions"]["deny"] if r not in deny]
+deny.extend(added)
+hook = base["hooks"]["SessionStart"][0]
+starts = cur.setdefault("hooks", {}).setdefault("SessionStart", [])
+cmd = hook["hooks"][0]["command"]
+has = any(h.get("command") == cmd for e in starts for h in e.get("hooks", []))
+if not has:
+    starts.insert(0, hook)
+open(dst, "w", encoding="utf-8").write(json.dumps(cur, indent=2, ensure_ascii=False) + "\n")
+print(f".claude/settings.json: {len(added)} deny rule(s) added" + ("" if has else ", SessionStart hook added"))
+PY2
+}
+
 case "$mode" in
   --labels-only) labels ;;
   --agents-only) agents ;;
-  all) labels; agents ;;
+  --hooks-only) githooks ;;
+  --claude-only) claude ;;
+  all) labels; agents; githooks; claude ;;
   *) echo "unknown option $mode" >&2; exit 2 ;;
 esac
