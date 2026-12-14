@@ -8,7 +8,7 @@ the next ones), written once.
 | `.github/ISSUE_TEMPLATE/` | Issue forms: Bug, Change, Request from another project | GitHub uses them in every repository of smor's that has no `.github/ISSUE_TEMPLATE/` of its own |
 | `.github/pull_request_template.md` | The PR body: Fixes, Changes, Tests, Migration, Not in the repo | Same: every repository without its own template |
 | `AGENTS.md` | The shared rules for agents and people | `scripts/adopt.sh` copies its marked block into each repository's `AGENTS.md` |
-| `labels.json` | The label set, with `ready-for-agent`, `needs-author`, `blocked`, `request` | `scripts/adopt.sh` creates or updates them (GitHub doesn't share labels between repositories) |
+| `labels.json` | The label set, with `ready-for-agent`, `needs-author`, `blocked`, `request`, and `research`, `inspiration`, `experiment`, `parked`, which never mean "build it" | `scripts/adopt.sh` creates or updates them (GitHub doesn't share labels between repositories) |
 | `hooks/` | Git hooks: `commit-msg` (a commit names its issue or job), `pre-push` (nothing pushed to main) | `scripts/adopt.sh` copies them to `.githooks/smor/` and sets `core.hooksPath` |
 | `templates/claude-settings.json` | Claude Code deny rules that stop an agent bypassing the hooks or loosening its own rules | `scripts/adopt.sh` merges them into `.claude/settings.json` (adds, never removes) |
 | `rulesets/main.json` | The GitHub ruleset "main moves only by pull request", no bypass | `scripts/rulesets.sh smor/<repo> --apply` |
