@@ -34,6 +34,15 @@ They come from what worked on 507 between 2026-11-22 and 2026-11-29 (issues and 
     question, in one line, and stop.
   - `blocked`: waits on another issue or an outside event, named in a comment.
   - `request`: asked by another project. The requester's own check closes the loop (below).
+- Labels that keep knowledge, and never mean "build it" (a dispatcher must skip them):
+  - `research`: a question being studied, with its sources and findings.
+  - `inspiration`: something seen elsewhere worth remembering.
+  - `experiment`: tried and measured, with the result written down.
+  - `parked`: a good idea deliberately not built yet. It says when to revisit it ("revisit when
+    …").
+
+  An issue with one of these never gets `ready-for-agent`, and no agent starts work on it, even
+  if both labels are there. To build from it, open a new issue that links it.
 - Don't start work on an issue without `ready-for-agent`, unless the owner asked for it in words.
 - Every issue has a **Size**, under its own heading (the forms ask for it):
   - `small`: one PR. The short path: a branch, the change, the gate, a PR. No GSD.
