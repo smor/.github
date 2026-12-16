@@ -34,8 +34,11 @@ They come from what worked on 507 between 2026-11-22 and 2026-11-29 (issues and 
     question, in one line, and stop.
   - `blocked`: waits on another issue or an outside event, named in a comment.
   - `request`: asked by another project. The requester's own check closes the loop (below).
+- `research`: a question to study. With `ready-for-agent` it is work like any other, and a
+  dispatcher takes it: the agent studies the question and writes down its sources and findings
+  (in the issue, or in a document it links), and builds no code. To build from the findings, open
+  a new issue that links it. (**The owner's decision, 2026-12-16.**)
 - Labels that keep knowledge, and never mean "build it" (a dispatcher must skip them):
-  - `research`: a question being studied, with its sources and findings.
   - `inspiration`: something seen elsewhere worth remembering.
   - `experiment`: tried and measured, with the result written down.
   - `parked`: a good idea deliberately not built yet. It says when to revisit it ("revisit when
