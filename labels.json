@@ -13,7 +13,7 @@
   { "name": "where:local",     "color": "bfd4f2", "description": "Needs one of the owner's own computers for at least one step (today the Mac)" },
   { "name": "where:owner",     "color": "d4c5f9", "description": "Needs the owner himself: a setting, a secret, a purchase, a merge, a physical check" },
   { "name": "heavy",           "color": "e99695", "description": "A run of 10 min or more on 4 cores, gate:full, a sweep, or more than 8 GB" },
-  { "name": "research",        "color": "1d76db", "description": "A question being studied, with its sources and findings. Not to build" },
+  { "name": "research",        "color": "1d76db", "description": "A question to study; with ready-for-agent an agent writes its sources and findings, no code" },
   { "name": "inspiration",     "color": "f9d0c4", "description": "Something seen elsewhere worth remembering. Not to build" },
   { "name": "experiment",      "color": "006b75", "description": "Tried and measured, the result written down. Not to build" },
   { "name": "parked",          "color": "ededed", "description": "A good idea deliberately not built yet; says when to revisit it" }
