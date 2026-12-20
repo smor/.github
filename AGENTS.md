@@ -64,6 +64,12 @@ They come from what worked on 507 between 2026-11-22 and 2026-11-29 (issues and 
   push, no bypass. A line (507's, workbench's) lands through a landing PR that workbench opens and
   merges once its required checks pass; a GSD milestone lands phase by phase, by PR. A commit
   that is only on one machine is not landed. The undo is `git revert`, also by PR.
+- **An agents' branch** (a repository opts in, in its own `AGENTS.md`; smor/nurbs-ts#666): technical
+  work the owner would not look at (label `auto`, set by the owner) may land on a branch other
+  than main, such as `agents`, by a push of a merged tree that passed the gate and a fresh review.
+  The pre-push hook gates that push, so code decides, not the model; no PR is merged by an agent.
+  The branch takes main in at every run and is never rebased or force-pushed. It reaches main
+  only through one standing PR that the owner merges with a merge commit.
 
 ### Gates decide, not the model
 - Every repository has one gate command, named in its `AGENTS.md` (and in `workbench.json`,
